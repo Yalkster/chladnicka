@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chladnička na úteku</title>
+<meta name="description" content="Vianočná hra zo starej Bratislavy. Si chladnička plná dobrôt, dobehni k zásuvke na trhoch.">
+<link rel="icon" href="ikony/ikona.webp">
+<link rel="stylesheet" href="styl.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/addons/"}}</script>
+</head>
+<body>
+<canvas id="platno"></canvas>
+<div id="bubliny" aria-hidden="true"></div>
+<div id="hud" hidden>
+  <div id="zasoby"><span>Zásoby jedla: <b id="zasN">100</b></span><div class="pruh"><i id="zasP"></i></div></div>
+  <div id="cesta"><span id="ulica"></span><div class="pruh"><i id="cesP"></i></div></div>
+  <div id="cas">00:00</div>
+  <div id="titulok"><strong></strong><span></span></div>
+  <div id="oprava"></div>
+  <div id="sprava" role="status"></div>
+  <div id="vyzva"><span>Stlač</span><kbd>E</kbd><em></em></div>
+  <div id="bezi"><span></span><div class="pruh"><i></i></div><small></small></div>
+  <div id="zober"><img alt=""><div><small>Nová schopnosť</small><strong></strong><p></p><span>Stlač <kbd>E</kbd> a použi ju</span></div></div>
+  <div id="utoky"><div><span>Ľavé tlačidlo: horné dvere</span><i id="cd1"></i></div><div><span>Pravé tlačidlo: dolné dvere</span><i id="cd2"></i></div><div><span>Shift: úhyb</span><i id="cd3"></i></div></div>
+  <div id="sloty"><div id="slot2"><img alt=""><span></span></div><div id="slot1"><img alt=""><div><strong></strong><p></p><em>E: použiť</em></div></div></div>
+  <div id="fps" hidden></div>
+</div>
+<div id="zasah"></div>
+<main id="okno"></main>
+<div id="nacitanie"><h1>Chladnička na úteku</h1><p id="nacText">Pripravujem sviatočné mesto</p><div class="pruh"><i id="nacP"></i></div></div>
+<noscript>Hra potrebuje zapnutý JavaScript.</noscript>
+<script type="module" src="js/hra.js"></script>
+</body>
+</html>
