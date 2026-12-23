@@ -34,7 +34,7 @@ export class Svet {
       const K = {}, bb = this.L.mbody[m] || []; for (const t of this.L.inst[m]) { (K[bun(t[0], t[2])] ||= []).push(t); const c = Math.cos(t[3]), s = Math.sin(t[3]); for (const b of bb) { const x = b[0] * t[4], z = b[2] * t[6], X = t[0] + x * c + z * s, Q = t[2] - x * s + z * c; (Z[bun(X, Q)] ||= []).push([X, t[1] + b[1] * t[5], Q, b[3], b[4]]); } }
       for (const k in K) for (const p of this.M[m]) {
         const I = new THREE.InstancedMesh(p.g, this.mat(p.sk), K[k].length); K[k].forEach((t, i) => { D.position.set(t[0], t[1], t[2]); D.rotation.set(0, t[3], 0); D.scale.set(t[4], t[5], t[6]); D.updateMatrix(); I.setMatrixAt(i, D.matrix); });
-        I.computeBoundingSphere(); I.castShadow = p.sk !== 'svetlo' && !/Zem_plocha|SnehPas|Kolajnice/.test(m); I.receiveShadow = p.sk !== 'svetlo'; this.pridaj(I, I.boundingSphere.center, I.boundingSphere.radius);
+        I.computeBoundingSphere(); I.castShadow = p.sk !== 'svetlo' && !/Zem_plocha|SnehPas|Kolajnice/.test(m); I.receiveShadow = p.sk !== 'svetlo'; this.pridaj(I, I.boundingSphere.center, I.boundingSphere.radius); if (m.startsWith('SV_Ulica')) this.vid[this.vid.length - 1].tab = K[k];
       }
     }
     for (const b of this.L.ziar.dom) (Z[bun(b[0], b[2])] ||= []).push(b);

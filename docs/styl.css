@@ -12,6 +12,8 @@ kbd{display:inline-block;font:inherit;font-weight:800;color:var(--panel);backgro
 #ulica{display:block;min-height:1.4em}
 #cas{position:absolute;right:24px;top:18px;font-size:24px;font-variant-numeric:tabular-nums}
 #sprava{position:absolute;left:50%;top:92px;transform:translateX(-50%);font-size:24px;color:#fff2a8;text-align:center;width:min(900px,90vw);opacity:0;transition:opacity .25s}
+#titulok.vidno~#sprava{top:205px}#oprava.vidno~#sprava{top:150px}
+@media(max-width:1640px){#slot1{padding:8px 10px;gap:9px}#slot1 img{width:52px;height:52px}#slot1 p{font-size:13px}}
 #titulok,#oprava{position:absolute;left:50%;top:92px;transform:translateX(-50%);width:max-content;max-width:min(980px,92vw);text-align:center;border-radius:22px;padding:12px 32px 14px;opacity:0;transition:opacity .15s;text-shadow:none}
 #titulok{background:var(--cer);border:5px solid #fff}#titulok strong{display:block;font-size:clamp(20px,2.4vw,34px);line-height:1.15;font-weight:800}#titulok span{font-size:clamp(15px,1.6vw,22px);color:#fff2a8}
 #oprava{background:#fff;color:var(--panel);font-size:20px}
@@ -25,7 +27,7 @@ kbd{display:inline-block;font:inherit;font-weight:800;color:var(--panel);backgro
 #utoky div{width:min(210px,28vw);text-align:center}#utoky i{display:block;height:9px;border-radius:6px;margin-top:5px;transform-origin:left;background:var(--zl)}#cd2{background:#ff9a4d!important}#cd3{background:#66b4ff!important}
 #sloty{position:absolute;right:26px;bottom:26px;text-shadow:none}
 #slot1,#slot2{display:none;background:#182260e6;border-radius:20px;border:3px solid #fff6;align-items:center;gap:12px;padding:10px 14px}
-#slot1{width:min(400px,40vw)}#slot1 img{width:82px;height:82px}#slot1 p{font-size:14px;line-height:1.25;color:var(--sv)}#slot1 em{font-style:normal;color:var(--zl)}
+#slot1{width:clamp(230px,calc(50vw - 425px),400px)}#slot1 img{width:82px;height:82px}#slot1 p{font-size:14px;line-height:1.25;color:var(--sv)}#slot1 em{font-style:normal;color:var(--zl)}
 #slot2{margin:0 0 10px auto;width:max-content}#slot2 img{width:38px;height:38px}#slot2 span{font-size:14px}
 #fps{position:absolute;left:24px;bottom:20px;font-size:14px}
 #zasah{position:fixed;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle,transparent 45%,#d9264a)}

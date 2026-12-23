@@ -1,7 +1,7 @@
 // Chladnicka na uteku: hlavna slucka, hrac, hladosi, nastrahy, schopnosti, menu
 import * as THREE from 'three';
 import { Grafika, KVALITY, U, stiahni } from './grafika.js';
-import { Svet } from './svet.js';
+import { Svet } from './svet.js?v=3';
 import { Postava } from './postavy.js';
 import { Efekty } from './efekty.js';
 import { Zvuk } from './zvuk.js';
@@ -52,7 +52,7 @@ function kresliBubliny() {
   const k = [], w = innerWidth, h = innerHeight, q = new V3(), R = []; if (stav.rezim === 'hra') for (const z of [...hl, ...fig]) if (z.bt > 0 && (!z.st || z.st < 4)) { const d = z.p.distanceTo(H.p); if (d < 26) k.push([d, z]); }
   k.sort((a, b) => a[0] - b[0]); let n = 0; for (const [d, z] of k) {
     if (n >= 4) break; q.set(z.p.x, z.p.y + 2.35 * (z.vk || 1), z.p.z).project(g.k); if (q.z > 1 || Math.abs(q.x) > 1.05 || Math.abs(q.y) > 1.1) continue; const e = bub[n]; if (e.textContent !== z.btx) { e.textContent = z.btx; e.w = 0; } e.hidden = false; if (!e.w) { e.w = e.offsetWidth; e.h = e.offsetHeight; }
-    const m = cl(1.15 - d / 40, .7, 1), bw = e.w * m, bh = e.h * m; let x = cl((q.x * .5 + .5) * w - bw / 2, 6, w - bw - 6), y = (.5 - q.y * .5) * h - bh; for (let c = 0; c < 6; c++) { const o = R.find((r) => x < r[0] + r[2] + 6 && x + bw + 6 > r[0] && y < r[1] + r[3] + 4 && y + bh + 4 > r[1]); if (!o) break; y = o[1] - bh - 5; } if (y < 70) continue;
+    const m = cl(1.15 - d / 40, .7, 1), bw = e.w * m, bh = e.h * m; let x = cl((q.x * .5 + .5) * w - bw / 2, 6, w - bw - 6), y = (.5 - q.y * .5) * h - bh; for (let c = 0; c < 6; c++) { const o = R.find((r) => x < r[0] + r[2] + 6 && x + bw + 6 > r[0] && y < r[1] + r[3] + 4 && y + bh + 4 > r[1]); if (!o) break; y = o[1] - bh - 5; } if (y < ($('titulok').classList.contains('vidno') ? 245 : 130)) continue;
     R.push([x, y, bw, bh]); e.style.transform = `translate(${x}px,${y}px) scale(${m})`; e.style.transformOrigin = '0 0'; n++;
   } for (; n < 4; n++) if (!bub[n].hidden) bub[n].hidden = true;
 }
@@ -241,7 +241,7 @@ function snimka(t) {
   requestAnimationFrame(snimka); const rdt = Math.min(.25, (t - pos) / 1000 || .016); pos = t; let dt = Math.min(.05, rdt); if (stav.spomT > 0) { stav.spomT -= rdt; dt *= stav.spom; } U.cas.value += dt; fpsN++; if (t - fpsT > 500) { stav.fps = Math.round(fpsN * 1000 / (t - fpsT)); $('fps').textContent = `${stav.fps} fps, rozlíšenie ${Math.round(g.mierka * 100)} %`; fpsN = 0; fpsT = t; }
   if (stav.rezim === 'hra') { stav.cas += dt; krokHraca(dt); krokLudi(dt); krokPasci(dt); krokSch(dt); hud(dt); }
   if (stav.rezim === 'hra' || stav.rezim === 'vyhra' || stav.rezim === 'prehra') { ef.krok(dt); kamera(dt); for (const b of g.blik) b.intensity *= Math.exp(-9 * dt); } else if (stav.rezim === 'menu') kameraMenu();
-  if (stav.rezim !== 'pauza') kresliBubliny(); if ((vidT -= rdt) <= 0) { vidT = .3; sv.viditelnost(g.k.position, KVALITY[g.kv].dohlad); }
+  if (stav.rezim !== 'pauza') kresliBubliny(); for (const t of sv.tab ||= sv.vid.filter((v) => v.tab)) t.o.layers.set(t.tab.some((q) => Math.hypot(q[0] - g.k.position.x, q[1] - g.k.position.y, q[2] - g.k.position.z) < 2.2) ? 1 : 0); if ((vidT -= rdt) <= 0) { vidT = .3; sv.viditelnost(g.k.position, KVALITY[g.kv].dohlad); }
   g.kresli(stav.rezim === 'menu' ? tmp.set(82, 0, -203) : H.p); if (stav.rezim === 'hra') g.prisposob(rdt);
 }
 
